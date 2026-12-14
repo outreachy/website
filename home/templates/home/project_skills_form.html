@@ -154,8 +154,11 @@ internship project proposal and then click 'Edit Project information'.</p>
 	<script>
 		$(function() {
 			var suggested_skills = {{ suggested_skills }};
-			$("#id_projectskill_set-0-skill").autocomplete({
-				source: suggested_skills
+			// Matches elements whose id starts with "id_projectskill_set-" and ends with "-skill"
+			$("input[id^='id_projectskill_set-'][id$='-skill']").each(function() {
+				$(this).autocomplete({
+					source: suggested_skills
+				});
 			});
 		});
 	</script>
