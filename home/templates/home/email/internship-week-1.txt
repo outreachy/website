@@ -12,10 +12,13 @@ Internship chats
 Every two weeks during the internship, interns, mentors, coordinators, and Outreachy organizers have a chat on the Outreachy Zulip server. The chat schedule is here:
 
 {{ request.scheme }}://{{ request.get_host }}{% url 'docs-internship' %}#chats
-
+{% if current_round.week_two_chat_text_url %}
 The first internship chat will take place on {{ current_round.week_two_chat_text_date|date:"D M d, Y" }} {{ current_round.week_two_chat_text_date|time:"H:i" }} UTC on {{ current_round.week_two_chat_text_url }}
 
 Both interns and mentors should attend this first chat.
+{% else %}
+Please check the Internship Guide for the date and time of the first internship chat.
+{% endif %}
 
 Mentor Goals
 ------------

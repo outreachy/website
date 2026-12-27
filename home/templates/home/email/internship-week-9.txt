@@ -31,10 +31,13 @@ We also have a list of people who have volunteered to chat with interns! They ar
 Week 9 Mentor & Intern Chat
 ----------------------------
 
+{% if current_round.week_ten_career_chat_url %}
 On {{ current_round.week_ten_chat_text_date }} UTC we will host a chat for Outreachy interns, alums, and mentors:
 
 {{ current_round.week_ten_career_chat_url }}
-
+{% else %}
+Please check the Internship Guide for the date and time of the next intern chat.
+{% endif %}
 We'll be discussing networking and how to conduct an informal chat. Details are in the Internship Guide:
 
 {{ request.scheme }}://{{ request.get_host }}{% url 'docs-internship' %}#week-9-chat
